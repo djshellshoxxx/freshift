@@ -1,5 +1,11 @@
 # FreshSift v0.6.0
 
+<!-- CDL branding -->
+<p><a href="https://djshellshoxxx.github.io/circuitdriftlabs/"><img src="branding/cdl-mark.svg" width="40" height="40" alt="Circuit Drift Labs"></a></p>
+
+**[Circuit Drift Labs](https://djshellshoxxx.github.io/circuitdriftlabs/)** · [All projects](https://djshellshoxxx.github.io/circuitdriftlabs/#projects) · [Branding guide](CDL-BRANDING.md)
+<!-- /CDL branding -->
+
 **Local-first, single-executable Go crawler for finding content and file URLs in recently observed web resources.** It has a browser interface, but crawling and searches happen in Go on your own computer.
 
 FreshSift supports exact strings, RE2 regex, binary/source-byte searching, and **filetype-only searches** such as `.jpg` or `.db` with no string required. It accepts pasted HTTP(S)/FTP URLs, hostnames, public IPs, and imported TXT/CSV lists. Optional discovery feeds supply recently observed URLs; the dashboard shows results, context, source provenance and live crawl statistics.

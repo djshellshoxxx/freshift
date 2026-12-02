@@ -1,7 +1,45 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FreshSift · Browser Edition</title><style>
-:root{color-scheme:dark;font:16px system-ui;background:#0b1220;color:#e7edf7}*{box-sizing:border-box}body{max-width:1050px;margin:auto;padding:28px 18px}h1{font-size:2.1rem;margin-bottom:4px}h2{font-size:1.1rem}p,small{color:#aebbd0;line-height:1.5}.pill{display:inline-block;padding:4px 10px;background:#17395d;border-radius:18px;color:#a5dcff;font-size:12px}.panel{background:#131f31;border:1px solid #33475e;border-radius:12px;padding:20px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}label{display:block;margin:12px 0 6px;font-weight:600}textarea,input,select,button{font:inherit;border-radius:7px}textarea,input,select{background:#0c1727;color:#e7edf7;border:1px solid #51647d;padding:10px;width:100%}textarea{min-height:110px}button{border:0;padding:10px 16px;background:#3589e7;color:white;cursor:pointer}button:disabled{opacity:.45;cursor:default}button.secondary{background:#314968}button+button{margin-left:8px}a{color:#83c6ff}.warn{padding:12px;border-left:4px solid #e7a23e;background:#2d281f}.result{border-top:1px solid #354962;padding:12px 0;overflow-wrap:anywhere}.excerpt{white-space:pre-wrap;color:#c5d0e1;font-family:ui-monospace,monospace;font-size:13px}mark{background:#e7ba55;color:#1d1c15}.muted{color:#aebbd0}#status{min-height:20px}summary{cursor:pointer}</style></head><body>
+:root{color-scheme:dark;font:16px system-ui;background:#0e1116;color:#e6e8ec}*{box-sizing:border-box}body{max-width:1050px;margin:auto;padding:28px 18px}h1{font-size:2.1rem;margin-bottom:4px}h2{font-size:1.1rem}p,small{color:#8a929e;line-height:1.5}.pill{display:inline-block;padding:4px 10px;background:#171b22;border-radius:18px;color:#a5dcff;font-size:12px}.panel{background:#171b22;border:1px solid #2a303a;border-radius:12px;padding:20px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}label{display:block;margin:12px 0 6px;font-weight:600}textarea,input,select,button{font:inherit;border-radius:7px}textarea,input,select{background:#0c1727;color:#e6e8ec;border:1px solid #51647d;padding:10px;width:100%}textarea{min-height:110px}button{border:0;padding:10px 16px;background:#4fb6c4;color:#0e1116;cursor:pointer}button:disabled{opacity:.45;cursor:default}button.secondary{background:#2a303a}button+button{margin-left:8px}a{color:#4fb6c4}.warn{padding:12px;border-left:4px solid #e7a23e;background:#2d281f}.result{border-top:1px solid #354962;padding:12px 0;overflow-wrap:anywhere}.excerpt{white-space:pre-wrap;color:#c5d0e1;font-family:ui-monospace,monospace;font-size:13px}mark{background:#e7ba55;color:#1d1c15}.muted{color:#8a929e}#status{min-height:20px}summary{cursor:pointer}/* Circuit Drift Labs shared palette and navigation. No remote resources. */
+:root {
+  --cdl-background: #0E1116;
+  --cdl-panel: #171B22;
+  --cdl-border: #2A303A;
+  --cdl-primary: #E8532A;
+  --cdl-secondary: #4FB6C4;
+  --cdl-text: #E6E8EC;
+  --cdl-muted: #8A929E;
+  --cdl-success: #7BC96F;
+  --cdl-warning: #F2C14E;
+  --cdl-font: Inter, "Space Grotesk", system-ui, sans-serif;
+}
+.cdl-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  max-width: 100%;
+  padding: .5rem .75rem;
+  border: 1px solid var(--cdl-border);
+  border-radius: 4px;
+  background: var(--cdl-panel);
+  color: var(--cdl-text);
+  font: 600 .875rem/1.4 var(--cdl-font);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.cdl-home-link svg, .cdl-home-link img {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+}
+.cdl-home-link:hover { color: var(--cdl-secondary); }
+.cdl-home-link:focus-visible { outline: 3px solid var(--cdl-secondary); outline-offset: 3px; }
+.cdl-footer { margin-block: 1.5rem; }
+@media (forced-colors: active) {
+  .cdl-home-link { border: 1px solid LinkText; color: LinkText; }
+}
+</style></head><body>
 <header><span class="pill">STATIC • GITHUB PAGES</span><h1>FreshSift <span class="muted">Browser Edition</span></h1>
 <p>Search local uploaded files or URLs that permit cross-origin browser reads. No server-side crawler, proxy, account, or API key.</p></header>
 <div class="warn"><b>Browser limitations:</b> Most unrelated websites block cross-origin JavaScript requests (CORS); those URLs cannot be searched here. FTP, broad discovery feeds, robots checks, response headers hidden by CORS, recursive crawling and unrestricted binary retrieval require the <a href="https://github.com/djshellshoxxx/freshift">local Go application</a>. Browser observation is not evidence of recent search-engine indexing.</div>
@@ -22,7 +60,12 @@
 <p><button id="run">Search</button><button id="cancel" class="secondary" disabled>Cancel</button></p>
 <p id="status" role="status">Ready.</p><p id="counts" class="muted"></p><button class="secondary" id="export" disabled>Export JSON</button></section></div>
 <section class="panel"><h2>Matches</h2><div id="results" aria-live="polite">Run a search to see matches.</div></section>
-<footer><p><a href="https://github.com/djshellshoxxx/freshift">Repository and full Go crawler</a> · Local files stay on your device · This static edition does not claim first-indexed dates.</p></footer>
+<footer><a class="cdl-home-link" href="https://djshellshoxxx.github.io/circuitdriftlabs/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 48 48" fill="none">
+<rect x="2" y="2" width="44" height="44" rx="5" fill="#0B1119" stroke="#35485C"/>
+<path d="M8 30h8l5-15 7 21 5-12h7" stroke="#607A96" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="9" cy="30" r="2" fill="#A8B2BC"/><circle cx="40" cy="24" r="2" fill="#A8B2BC"/>
+<path d="M2 13 13 2" stroke="#27394D" stroke-width="2"/>
+</svg><span>Circuit Drift Labs</span></a><p><a href="https://github.com/djshellshoxxx/freshift">Repository and full Go crawler</a> · Local files stay on your device · This static edition does not claim first-indexed dates.</p></footer>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);let controller=null;let results=[];
